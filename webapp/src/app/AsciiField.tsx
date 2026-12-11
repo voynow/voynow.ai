@@ -6,7 +6,7 @@ const CELL_W = 6;
 const CELL_H = 11;
 const INK = "#6e6e7c";
 const FRAME_MS = 40;
-const FLOW = 0.012;
+const FLOW = 0.008;
 const RISE = 0.7;
 // field is defined in these pixel units so blocks keep their size on any viewport
 const REF_W = 1750;
@@ -16,13 +16,13 @@ const ASPECT = REF_H / REF_W;
 // each layer is a lattice of candidate blocks; smaller blocks drift faster for parallax
 const layers = [
   { size: 0.17, speed: 1.0, fill: 0.36, seed: 11 },
-  { size: 0.09, speed: 1.8, fill: 0.28, seed: 29 },
-  { size: 0.045, speed: 2.9, fill: 0.14, seed: 47 },
+  { size: 0.09, speed: 1.65, fill: 0.27, seed: 29 },
+  { size: 0.045, speed: 2.3, fill: 0.13, seed: 47 },
 ];
 
 const EDGE = "─│┌┐└┘├┤┬┴┼═║";
-const DENSE = "╱╲┼≡≠+×∷#%";
-const SPARSE = "·.,'`˙°∘";
+const DENSE = "╱╲┼≡≠+×∷#%:+";
+const SPARSE = ".,'`˙°∘";
 const RARE = "αβγδλμπσφψΩ∂∑√∞∫";
 
 const hash = (a: number, b: number) => {
@@ -67,7 +67,7 @@ export default function AsciiField() {
     let scale = 1;
     const fit = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      scale = Math.max(0.5, Math.min(1, canvas.clientWidth / REF_W));
+      scale = Math.max(0.68, Math.min(1, canvas.clientWidth / 1500));
       CW = CELL_W * scale;
       CH = CELL_H * scale;
       COLS = Math.ceil(canvas.clientWidth / CW);
@@ -80,8 +80,6 @@ export default function AsciiField() {
       ctx.textBaseline = "middle";
       ctx.fillStyle = INK;
     };
-    fit();
-    window.addEventListener("resize", fit);
 
     const draw = (t: number) => {
       const s = t / 1000;
@@ -95,15 +93,12 @@ export default function AsciiField() {
           if (kind === 1) ch = pick(EDGE, c, r);
           else if (kind === 2) ch = hash(r, c) < 0.05 ? pick(RARE, c, r) : pick(DENSE, c, r);
           else if (kind === 3) ch = hash(c, r) < 0.6 ? pick(SPARSE, c, r) : "";
-          else if (hash(c, r) < 0.03) ch = "·";
           if (ch) ctx.fillText(ch, c * CW + CW / 2, r * CH + CH / 2);
         }
       }
     };
 
-    draw(0);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => window.removeEventListener("resize", fit);
-
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
     let last = 0;
     const frame = (t: number) => {
@@ -113,10 +108,22 @@ export default function AsciiField() {
       }
       raf = requestAnimationFrame(frame);
     };
-    raf = requestAnimationFrame(frame);
+
+    const refresh = () => {
+      cancelAnimationFrame(raf);
+      fit();
+      last = performance.now();
+      draw(reduced.matches ? 0 : last);
+      if (!reduced.matches) raf = requestAnimationFrame(frame);
+    };
+
+    refresh();
+    window.addEventListener("resize", refresh);
+    reduced.addEventListener("change", refresh);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", fit);
+      window.removeEventListener("resize", refresh);
+      reduced.removeEventListener("change", refresh);
     };
   }, []);
 
