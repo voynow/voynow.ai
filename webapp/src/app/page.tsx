@@ -36,105 +36,86 @@ const links = [
   { label: "Email", href: "mailto:voynow99@gmail.com", icon: icons.email },
 ];
 
-const timeline = [
+const work = [
   {
-    title: "CTO, Kling Capital",
+    title: "Kling Capital",
+    role: "CTO",
     href: "https://klingcapital.com",
-    date: "2025 —",
-    points: [
-      "Built a coding-agent quant research platform that actually works",
-      "Scaled a portfolio to over half a billion in monthly volume on 100% agentically derived strategies",
-      <span key="hiring">
-        I am looking for talented folks to{" "}
-        <a href="https://klingcapital.com/careers" className="link">join our growing team</a>
-      </span>,
-    ],
+    date: "2025 — Present",
+    description: (
+      <>
+        I built a platform where coding agents research trading strategies.
+        Those strategies account for over $500M in monthly volume.{" "}
+        <a className="hiring" href="https://klingcapital.com/careers">We’re hiring.</a>
+      </>
+    ),
   },
   {
     title: "Chat With JFK Files",
     href: "https://chatwithjfkfiles.com",
     date: "2025",
-    points: [
-      "Built and launched within hours of the news dropping",
-      "20k users overnight, 1M+ views on X, 400M+ tokens processed",
-    ],
+    description: "I launched it hours after the files dropped. It reached 20,000 users overnight, passed a million views on X, and processed over 400M tokens.",
   },
   {
-    title: "AI Agent Engineer, Cantor",
+    title: "Cantor",
+    role: "AI Agent Engineer",
     href: "https://x.com/voynow",
     date: "2024",
-    points: [
-      "Led development of agentic text-to-SQL system for brokers",
-      "Built LLM-as-a-judge evals platform before it was cool",
-      "Scaled AI extraction platform 100x, saving ~8.5k hours annually",
-    ],
+    description: "I led work on a text-to-SQL agent for brokers, built an LLM evaluation platform, and scaled data extraction 100×, saving about 8,500 hours a year.",
   },
 ];
 
+function Arrow() {
+  return (
+    <svg className="arrow" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"
+      fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 12.5 12.5 3.5M4 3.5h8.5V12" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-bg text-[13.5px] sm:text-[15px] leading-[1.6] text-text-2">
-      <div className="field fixed inset-0 z-0 pointer-events-none">
-        <AsciiField />
-      </div>
-
-      <div className="relative z-10 min-h-screen flex flex-col justify-center max-w-[820px] mx-auto px-6 py-12">
-        <header className="reveal" style={{ "--i": 0 } as React.CSSProperties}>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-            <h1 className="text-[15px] font-semibold text-text-1">Jamie Voynow</h1>
-            <nav className="flex gap-6">
-              {links.map((l) => (
-                <a key={l.label} href={l.href} aria-label={l.label} className="icon">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    {l.icon}
-                  </svg>
-                </a>
-              ))}
-            </nav>
+    <main>
+      <div className="field" aria-hidden="true"><AsciiField /></div>
+      <div className="page">
+        <header>
+          <div>
+            <h1>Jamie Voynow</h1>
+            <p className="location">CTO, Kling Capital <span>New York</span></p>
           </div>
-          <p className="mono mt-2 text-[12px] text-text-3">CTO, Kling Capital · New York</p>
+          <nav aria-label="Contact">
+            {links.map(({ label, href, icon }) => (
+              <a key={label} href={href} aria-label={label} title={label}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {icon}
+                </svg>
+              </a>
+            ))}
+          </nav>
         </header>
 
-        <section className="reveal mt-10 sm:mt-12" style={{ "--i": 1 } as React.CSSProperties}>
-          <h2 className="text-[26px] sm:text-[34px] leading-[1.15] font-semibold text-text-1 tracking-[-0.02em] text-balance">
-            Building an AI-native hedge fund.
-          </h2>
-          <p className="mt-5 max-w-[62ch] text-pretty">
-            Agents already out-engineer and out-research the professionals, and the gap
-            is growing every day. I am building an agentic flywheel that merges engineer
-            and trader into one person who owns the whole stack.
+        <section className="intro">
+          <h2>Building an AI‑native hedge fund.</h2>
+          <p>
+            AI agents already out-engineer and out-research the pros.
+            At Kling, I’m building a fund where the engineer and the
+            trader are the same person.
           </p>
         </section>
 
-        <section className="reveal mt-10 sm:mt-12" style={{ "--i": 2 } as React.CSSProperties}>
-          <div className="space-y-5 sm:space-y-6">
-            {timeline.map((t) => (
-              <div key={t.title} className="sm:grid sm:grid-cols-[96px_1fr] sm:gap-x-6">
-                <p className="mono hidden sm:block text-[12px] text-text-3 pt-[4px]">{t.date}</p>
-                <div>
-                  <p className="flex items-baseline justify-between gap-4 text-text-1 font-semibold">
-                    {t.href ? <a href={t.href} className="link text-text-1">{t.title}</a> : <span>{t.title}</span>}
-                    <span className="mono sm:hidden text-[11px] font-normal text-text-3 whitespace-nowrap">{t.date}</span>
-                  </p>
-                  <ul className="mt-1.5 space-y-1 list-disc pl-5 marker:text-text-3 text-text-2">
-                    {t.points.map((p, i) => (
-                      <li key={i} className="text-pretty">{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
+        <section className="work" aria-label="Selected work">
+          {work.map(({ title, href, date, role, description }) => (
+            <article key={title}>
+              <h3>
+                <a href={href}>{title}<Arrow /></a>
+                {role && <span>{role}</span>}
+              </h3>
+              <span className="date">{date}</span>
+              <p>{description}</p>
+            </article>
+          ))}
         </section>
       </div>
     </main>
