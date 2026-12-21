@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 type Day = { date: string; count: number; level: number };
-const shades = ["#303036", "#22463d", "#2b7059", "#399d79", "#5acba1"];
+const shades = ["#2a2a2f", "#1f6e50", "#2a9468", "#3dbd84", "#74eab0"];
 const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
 const fullDate = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
